@@ -1,16 +1,13 @@
 ---
+import PageShell from '@/components/page-shell.astro';
+import { TimelinePage } from '@/components/timeline-page';
+import { getTimelineMeta } from '@/lib/models';
+import { createTimelineSeoData } from '@/lib/seo';
+
+const meta = await getTimelineMeta();
+const seo = createTimelineSeoData(Astro.site, Astro.url.pathname);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<PageShell seo={seo} currentPath="/" meta={meta}>
+	<TimelinePage meta={meta} client:load />
+</PageShell>
