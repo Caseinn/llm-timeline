@@ -1,43 +1,114 @@
-# Astro Starter Kit: Minimal
+# LLM Timeline
+
+> Language and multimodal models since 2018.
+
+An LLM-only timeline by Dito Rifki Irawan (Caseinn) that lists language and multimodal models released since 2018, sourced from Epoch AI. Search and filter by year, access, modality, and sort order, then jump to each model's announcement or paper.
+
+## In One Minute
+
+Epoch AI publishes a public dataset of AI models. This project filters that dataset down to language models, stores the result as a compact JSON file, and renders it as a day-by-day timeline.
+
+- A GitHub Actions workflow checks Epoch AI's CSV once a day at 06:00 UTC.
+- The ingest script sends `If-None-Match` with the stored ETag, so a `304 Not Modified` response exits before downloading, parsing, or writing anything.
+- The ingest script keeps only language and multimodal models released from 2018 onward.
+- The compact dataset is committed to `public/data/models.json` and deployed with the site.
+- The browser loads the dataset and handles search, filters, grouping, and infinite scroll locally.
+
+## What You See
+
+- Timeline: every accepted model grouped by release date, newest first by default.
+- Search: match model names, organizations, and tasks.
+- Filters: year, access (open weights, API/hosted, unreleased), modality (text only or multimodal), and sort order.
+- Model rows: link to the announcement or paper when Epoch AI provides one, plus the organization name.
+- Theme toggle: light and dark mode.
+- About page: what the timeline includes, where the data comes from, update cadence, and FAQ.
+- Footer: model count, Epoch AI attribution under CC BY 4.0, and social links.
+
+## How the Data Flows
+
+```mermaid
+flowchart TD
+    A["Epoch AI all_ai_models.csv"] --> B["ingest-models.ts downloads and filters rows"]
+    B --> C["public/data/models.json committed to the repo"]
+    C --> D["Client loads /data/models.json"]
+    D --> E["use-model-timeline filters, sorts, and groups by day"]
+    E --> F["Timeline renders the visible groups"]
+```
+
+## One-Time Setup
+
+You need Bun and a Node.js 22.23.4 or newer runtime.
+
+1. Clone the repository and run `bun install`.
+2. Optional: set `SITE_URL` in your deployment environment to the public origin used for canonical, sitemap, robots, and llms URLs. It defaults to `https://llm-timeline.ditorifki.my.id`.
+3. Run `bun run data:refresh` once to generate `public/data/models.json`.
+4. Start the local dev server with `bun run dev`.
+5. Deploy the built site to any static host. The GitHub Actions workflow updates the dataset once a day.
+
+## Commands
+
+| Command                | What it does                                                   |
+| ---------------------- | -------------------------------------------------------------- |
+| `bun run dev`          | Start the local dev server.                                    |
+| `bun run build`        | Build the static site to `./dist/`.                            |
+| `bun run preview`      | Preview the production build locally.                          |
+| `bun run data:refresh` | Download Epoch AI's CSV and rebuild `public/data/models.json`. |
+| `bun test`             | Run the filter unit tests.                                     |
+| `bun run lint`         | Lint the repository.                                           |
+| `bun run lint:fix`     | Lint and apply safe fixes.                                     |
+| `bun run format`       | Format the repository.                                         |
+| `bun run format:check` | Verify formatting.                                             |
+
+The ingest script also accepts a local CSV path:
 
 ```sh
-bun create astro@latest -- --template minimal
+bun run data:refresh -- --source "C:\path\to\all_ai_models.csv"
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Filter Rules
 
-## 🚀 Project Structure
+The LLM-only filter lives in `src/lib/epoch-filter.ts` and is versioned so changes are traceable:
 
-Inside of your Astro project, you'll see the following folders and files:
+- Publication year must be 2018 or later.
+- The domain list must include `Language`.
+- Embedding and retrieval model families such as word2vec, GloVe, fastText, GTE, and rerankers are excluded.
+- Rows with no task list are kept only when the domain is Language alone.
+- Rows with tasks must include a generative, code, or reasoning task.
+- Access values are normalized to `open`, `api`, `unreleased`, or `unknown`.
+- Models are sorted by release date, then name. Multimodal models are flagged when the domain list has more than one entry.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Discoverability
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+- Every page includes a canonical URL, author metadata, Open Graph, Twitter Card, theme colors, icons, web manifest, and JSON-LD.
+- The home page uses `WebApplication` structured data crediting Dito Rifki Irawan (Caseinn) and Epoch AI's dataset.
+- The about page uses `FAQPage` structured data generated from the same FAQ items rendered on the page.
+- `/sitemap-index.xml` is generated by `@astrojs/sitemap` and excludes `/404` and `/data/`.
+- `/robots.txt` allows crawlers and points to the sitemap.
+- `/llms.txt` describes the timeline, pages, dataset endpoint, filter rules, and FAQ for AI agents.
+- `/404` uses `noindex, follow` robots metadata.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## For Developers
 
-Any static assets, like images, can be placed in the `public/` directory.
+- `scripts/ingest-models.ts` revalidates Epoch AI's CSV with the stored ETag, exits on `304 Not Modified`, filters rows, and writes `public/data/models.json` only when the content hash changes.
+- `src/lib/epoch-filter.ts` contains the pure filter and row-normalization rules.
+- `src/lib/seo.ts` builds page metadata, JSON-LD, and robots.txt content.
+- `src/lib/llms.ts` builds the `llms.txt` markdown document.
+- `src/lib/site.ts` holds site branding, author, source, and URL constants.
+- `src/components/base-layout.astro` and `src/components/seo-head.astro` render the document head.
+- `src/components/page-shell.astro` composes the navbar, main content, and footer.
+- `src/hooks/use-model-dataset.ts` loads `/data/models.json`.
+- `src/hooks/use-model-timeline.ts` manages filters, pagination, and URL-free client state.
+- `src/pages/index.astro`, `src/pages/about.astro`, and `src/pages/404.astro` stay thin.
+- `.github/workflows/ingest-models.yml` refreshes the dataset and commits changes when the source changes.
 
-## 🧞 Commands
+## Data Attribution
 
-All commands are run from the root of the project, from a terminal:
+Data comes from Epoch AI's public ["Data on AI models"](https://epoch.ai/data/ai-models) collection and is reused under CC BY 4.0 with attribution. The timeline is an independent filter and presentation of that dataset.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+## Author
 
-## 👀 Want to learn more?
+Built by Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn).
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## License
+
+MIT — see [LICENSE](LICENSE).
