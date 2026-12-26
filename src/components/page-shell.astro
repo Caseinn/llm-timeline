@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@/components/base-layout.astro';
+import { Footer } from '@/components/footer';
+import { Navbar } from '@/components/navbar';
+import type { ModelDatasetMeta } from '@/types/epoch-model';
+import type { SeoData } from '@/types/seo';
+
+interface Props {
+	seo: SeoData;
+	currentPath: string;
+	meta: ModelDatasetMeta;
+}
+
+const { seo, currentPath, meta } = Astro.props;
+---
+
+<BaseLayout seo={seo}>
+	<div id="top" class="flex min-h-dvh flex-col bg-background text-foreground">
+		<Navbar currentPath={currentPath} client:load />
+		<main class="flex-1">
+			<slot />
+		</main>
+		<Footer meta={meta} />
+	</div>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import SeoHead from '@/components/seo-head.astro';
+import type { SeoData } from '@/types/seo';
+
+interface Props {
+	seo: SeoData;
+}
+
+const { seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<SeoHead seo={seo} />
+		<script is:inline>
+			try {
+				if (localStorage.getItem('theme') === 'dark') {
+					document.documentElement.classList.add('dark');
+				}
+			} catch (error) {
+				void error;
+			}
+		</script>
+	</head>
+	<body class="bg-background text-foreground">
+		<slot />
+	</body>
+</html>
