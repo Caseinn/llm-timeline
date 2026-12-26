@@ -1,0 +1,13 @@
+---
+import { AboutPage } from '@/components/about-page';
+import PageShell from '@/components/page-shell.astro';
+import { getTimelineMeta } from '@/lib/models';
+import { createAboutSeoData } from '@/lib/seo';
+
+const meta = await getTimelineMeta();
+const seo = createAboutSeoData(Astro.site, Astro.url.pathname);
+---
+
+<PageShell seo={seo} currentPath="/about" meta={meta}>
+	<AboutPage meta={meta} />
+</PageShell>
