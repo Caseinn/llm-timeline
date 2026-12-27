@@ -35,9 +35,13 @@ export function isTheme(value: string | null): value is Theme {
  */
 export function buildThemeBootstrapScript(): string {
 	return `try {
-	if (localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)}) === 'dark') {
-		document.documentElement.classList.add('dark');
-	}
+	const applyTheme = () => {
+		const isDark = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)}) === 'dark';
+		document.documentElement.classList.toggle('dark', isDark);
+		document.documentElement.style.setProperty('color-scheme', isDark ? 'dark' : 'light');
+	};
+	applyTheme();
+	document.addEventListener('astro:after-swap', applyTheme);
 } catch (error) {
 	void error;
 }`;

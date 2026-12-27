@@ -83,12 +83,18 @@ export function useTheme(): UseThemeResult {
 				root.style.setProperty('--theme-radius', `${radius}px`);
 			}
 
-			viewTransitionDocument.startViewTransition(() => {
+			root.classList.add('theme-switching');
+			root.style.setProperty('--theme-transition-duration', '500ms');
+			const transition = viewTransitionDocument.startViewTransition(() => {
 				flushSync(() => {
 					applyTheme(nextTheme);
 					persistTheme(nextTheme);
 					setTheme(nextTheme);
 				});
+			});
+			transition.finished.finally(() => {
+				root.classList.remove('theme-switching');
+				root.style.removeProperty('--theme-transition-duration');
 			});
 		},
 		[theme],
