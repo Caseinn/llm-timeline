@@ -5,7 +5,6 @@ import {
 	getAvailableYears,
 	groupModelsByDay,
 	hasActiveFilters,
-	isNarrowedFilters,
 } from '@/lib/model-filter';
 import type { LlmModel } from '@/types/epoch-model';
 
@@ -130,11 +129,10 @@ describe('timeline helpers', () => {
 		expect(getAvailableYears(MODELS)).toEqual(['2024', '2023', '2022']);
 	});
 
-	test('detects active filters and narrowed state', () => {
+	test('detects active filters', () => {
 		expect(hasActiveFilters(DEFAULT_FILTER_STATE)).toBe(false);
 		expect(hasActiveFilters({ ...DEFAULT_FILTER_STATE, query: 'llama' })).toBe(true);
 		expect(hasActiveFilters({ ...DEFAULT_FILTER_STATE, sort: 'oldest' })).toBe(true);
-		expect(isNarrowedFilters({ ...DEFAULT_FILTER_STATE, sort: 'oldest' })).toBe(false);
-		expect(isNarrowedFilters({ ...DEFAULT_FILTER_STATE, access: 'open' })).toBe(true);
+		expect(hasActiveFilters({ ...DEFAULT_FILTER_STATE, access: 'open' })).toBe(true);
 	});
 });

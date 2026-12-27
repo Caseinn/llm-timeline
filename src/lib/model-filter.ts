@@ -135,21 +135,6 @@ export function hasActiveFilters(filters: TimelineFilterState): boolean {
 }
 
 /**
- * Checks whether search or a facet narrows the timeline, excluding sort order.
- *
- * @param filters - Active filter state.
- * @returns Whether explicit load-more pagination should be used.
- */
-export function isNarrowedFilters(filters: TimelineFilterState): boolean {
-	return (
-		filters.query.trim().length > 0 ||
-		filters.modality !== DEFAULT_FILTER_STATE.modality ||
-		filters.access !== DEFAULT_FILTER_STATE.access ||
-		filters.year !== DEFAULT_FILTER_STATE.year
-	);
-}
-
-/**
  * Counts models inside a list of day groups.
  *
  * @param groups - Day groups to count.

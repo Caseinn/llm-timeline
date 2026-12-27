@@ -8,7 +8,6 @@ import {
 	getAvailableYears,
 	groupModelsByDay,
 	hasActiveFilters,
-	isNarrowedFilters,
 } from '@/lib/model-filter';
 import type { LlmModel } from '@/types/epoch-model';
 import type { TimelineFilterState } from '@/types/model-filter';
@@ -28,7 +27,6 @@ export interface UseModelTimelineResult {
 	visibleCount: number;
 	hasMore: boolean;
 	isFiltering: boolean;
-	isNarrowed: boolean;
 	loadMore: () => void;
 }
 
@@ -86,7 +84,6 @@ export function useModelTimeline(models: LlmModel[]): UseModelTimelineResult {
 		visibleCount: countGroupedModels(visibleGroups),
 		hasMore: visibleGroupCount < groups.length,
 		isFiltering: hasActiveFilters(filters),
-		isNarrowed: isNarrowedFilters(filters),
 		loadMore,
 	};
 }

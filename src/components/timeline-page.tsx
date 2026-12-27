@@ -44,7 +44,6 @@ export function TimelinePage({ meta }: TimelinePageProps): ReactNode {
 							totalCount={timeline.totalCount}
 							visibleCount={timeline.visibleCount}
 							hasMore={timeline.hasMore}
-							autoLoad={!timeline.isNarrowed}
 							onLoadMore={timeline.loadMore}
 						/>
 					)}

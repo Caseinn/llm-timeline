@@ -6,11 +6,13 @@ import type { RefObject } from 'react';
  *
  * @param onIntersect - Callback invoked when the sentinel becomes visible.
  * @param enabled - Whether observation is active.
+ * @param dependencyKey - Value that re-registers the observer when it changes.
  * @returns Ref attached to the sentinel element.
  */
 export function useInfiniteScroll(
 	onIntersect: () => void,
 	enabled: boolean,
+	dependencyKey?: string | number,
 ): RefObject<HTMLDivElement | null> {
 	const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -33,7 +35,7 @@ export function useInfiniteScroll(
 
 		observer.observe(sentinel);
 		return () => observer.disconnect();
-	}, [enabled, onIntersect]);
+	}, [enabled, onIntersect, dependencyKey]);
 
 	return sentinelRef;
 }

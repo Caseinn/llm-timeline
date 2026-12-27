@@ -12,7 +12,6 @@ interface TimelineListProps {
 	totalCount: number;
 	visibleCount: number;
 	hasMore: boolean;
-	autoLoad: boolean;
 	onLoadMore: () => void;
 }
 
@@ -22,13 +21,12 @@ export function TimelineList({
 	totalCount,
 	visibleCount,
 	hasMore,
-	autoLoad,
 	onLoadMore,
 }: TimelineListProps): ReactNode {
-	const sentinelRef = useInfiniteScroll(onLoadMore, hasMore && autoLoad);
+	const sentinelRef = useInfiniteScroll(onLoadMore, hasMore, groups.length);
 
 	return (
-		<section aria-label="Model timeline" className={`${pageContainer} pb-16`}>
+		<section aria-label="Model timeline" className={`${pageContainer} pb-10`}>
 			<div className="border-border text-muted-foreground flex items-baseline justify-between gap-4 border-b py-3 font-mono text-xs">
 				<span>
 					Showing {formatCount(visibleCount)} of {formatCount(filteredCount)} models
@@ -42,10 +40,8 @@ export function TimelineList({
 				))}
 			</div>
 
-			<div ref={sentinelRef} aria-hidden="true" className="h-10" />
-
-			{hasMore ? (
-				<div className="flex justify-center pt-2 pb-4">
+			<div ref={sentinelRef} className="flex justify-center pt-1 pb-2">
+				{hasMore ? (
 					<Button
 						variant="ghost"
 						size="sm"
@@ -55,10 +51,10 @@ export function TimelineList({
 					>
 						Load More
 					</Button>
-				</div>
-			) : (
-				<p className="text-muted-foreground pt-2 text-center font-mono text-xs">End of timeline</p>
-			)}
+				) : (
+					<p className="text-muted-foreground font-mono text-xs">End of timeline</p>
+				)}
+			</div>
 		</section>
 	);
 }
