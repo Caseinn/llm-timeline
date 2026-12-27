@@ -1,4 +1,5 @@
 import type { ModelDatasetMeta } from '@/types/epoch-model';
+import { faqItems } from './faq';
 import { buildAbsoluteUrl } from './seo';
 import {
 	siteAuthor,
@@ -22,6 +23,7 @@ import {
  * @returns Markdown body following the llms.txt proposal.
  */
 export function buildLlmsTxt(origin: string, meta: ModelDatasetMeta): string {
+	const dataUrl = buildAbsoluteUrl(origin, '/data/models.json');
 	const lines = [
 		`# ${siteName}`,
 		'',
@@ -44,25 +46,26 @@ export function buildLlmsTxt(origin: string, meta: ModelDatasetMeta): string {
 		'## Data',
 		'',
 		`- Source: ${sourceAttribution} (${sourceDataUrl}), licensed under CC BY 4.0.`,
-		'- Dataset endpoint: `/data/models.json`, containing build-time metadata and a sorted list of models.',
+		`- Dataset endpoint: [models.json](${dataUrl}), containing build-time metadata and a sorted list of models.`,
 		'- Data fields: `id`, `name`, `organization`, `date`, `year`, `month`, `domain`, `tasks`, `isMultimodal`, `access`, and `link`.',
 		'- Filter: rows must be from 2018 or later, belong to the Language domain, and not be named as dedicated embedding or retrieval models. Accepts generative, code, and reasoning tasks, or Language-only rows without a task list; accepted models may also list auxiliary embedding, classification, or part-of-speech tasks.',
 		'- Access normalization: `open` for open weights, `api` for API, hosted, or limited access, `unreleased` for unreleased models, and `unknown` otherwise.',
 		'',
 		'## FAQ',
 		'',
-		'- What is LLM Timeline? An open timeline of language and multimodal models released since 2018, sourced from Epoch AI.',
-		'- Where does the data come from? Epoch AI\'s public "Data on AI models" collection, reused under CC BY 4.0 with attribution.',
-		'- How often is the timeline updated? An automatic job checks Epoch AI daily and rebuilds the site when new models pass the filter.',
-		'- Why do some models have no external link? Epoch AI does not always have a public announcement or paper for a model.',
-		'- Who built LLM Timeline? Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn).',
+		...faqItems.map((item) => `- ${item.question} ${item.answer}`),
 		'',
 		'## Author',
 		'',
 		`- Built by ${siteAuthor}, online as ${siteHandle} (GitHub: ${siteAuthorUrl}).`,
 		`- Instagram: ${siteInstagramUrl} (${siteInstagramHandle}).`,
 		`- LinkedIn: ${siteLinkedinUrl} (${siteLinkedinHandle}).`,
-		'- The About and 404 pages include footer links to these social profiles.',
+		'- Social profile links appear on the timeline, about, and 404 pages.',
+		'',
+		'## License',
+		'',
+		'- Site code: MIT License (see `LICENSE` in the repository).',
+		`- Data: ${sourceAttribution}, licensed under CC BY 4.0 (${sourceDataUrl}).`,
 		'',
 		'## Optional',
 		'',
