@@ -47,8 +47,10 @@ export function AboutPage({ meta }: AboutPageProps): ReactNode {
 								tasks.
 							</p>
 							<p>
-								The list leaves out tools that do not generate language, such as word2vec, n-grams,
-								part-of-speech taggers, and embedding models used for search.
+								The list excludes earlier or dedicated non-generative tools such as word2vec,
+								n-grams, and embedding or retrieval models built only for search. Some entries are
+								historical language models or models that also list embedding, classification,
+								part-of-speech, or multimodal tasks alongside language tasks.
 							</p>
 							<p>
 								Click any model name to open its announcement or research paper when one is

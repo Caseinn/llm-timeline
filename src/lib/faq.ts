@@ -12,7 +12,7 @@ export const faqItems: FaqItem[] = [
 	{
 		question: 'Why Does the Timeline Start in 2018?',
 		answer:
-			'The timeline starts in 2018, when BERT and GPT-1 were released. Earlier systems such as word2vec and n-grams are left out because they are not chat-style language models.',
+			'The timeline starts in 2018, when BERT and GPT-1 were released. Earlier systems such as word2vec and n-grams are left out because they are static representations or count-based tools rather than modern neural language models.',
 	},
 	{
 		question: 'Where Does the Data Come From?',
