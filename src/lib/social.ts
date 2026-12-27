@@ -1,4 +1,12 @@
 import { GithubLogo, InstagramLogo, LinkedinLogo } from '@phosphor-icons/react';
+import {
+	siteAuthorUrl,
+	siteHandle,
+	siteInstagramHandle,
+	siteInstagramUrl,
+	siteLinkedinHandle,
+	siteLinkedinUrl,
+} from './site';
 import type { SocialLink } from '@/types/social';
 
 /**
@@ -7,20 +15,20 @@ import type { SocialLink } from '@/types/social';
 export const socialLinks: SocialLink[] = [
 	{
 		label: 'GitHub',
-		username: 'Caseinn',
-		href: 'https://github.com/Caseinn',
+		username: siteHandle,
+		href: siteAuthorUrl,
 		Icon: GithubLogo,
 	},
 	{
 		label: 'Instagram',
-		username: 'ditorifkii',
-		href: 'https://instagram.com/ditorifkii',
+		username: siteInstagramHandle,
+		href: siteInstagramUrl,
 		Icon: InstagramLogo,
 	},
 	{
 		label: 'LinkedIn',
-		username: 'ditorifki',
-		href: 'https://linkedin.com/in/ditorifki',
+		username: siteLinkedinHandle,
+		href: siteLinkedinUrl,
 		Icon: LinkedinLogo,
 	},
 ];

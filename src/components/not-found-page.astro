@@ -1,6 +1,7 @@
 ---
 import { buttonVariants } from '@/components/ui/button';
 import BaseLayout from '@/components/base-layout.astro';
+import { SocialLinks } from '@/components/social-links';
 import { createNotFoundSeoData } from '@/lib/seo';
 import { siteAuthor, siteHandle, siteName } from '@/lib/site';
 import { cn } from '@/lib/utils';
@@ -44,8 +45,14 @@ const homeLinkClass = cn(
 					Back to Timeline
 				</a>
 			</div>
-			<div class="mt-8 border-t border-border/60 pt-4 font-mono text-[10px] text-muted-foreground">
-				{siteName} — {siteAuthor} ({siteHandle})
+			<div class="mt-8 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-border/60 pt-4 font-mono text-[10px] text-muted-foreground">
+				<span>
+					{siteName} — {siteAuthor} ({siteHandle})
+				</span>
+				<SocialLinks
+					className="hover:text-foreground inline-flex items-center transition-colors"
+					iconClassName="size-3.5"
+				/>
 			</div>
 		</section>
 	</main>

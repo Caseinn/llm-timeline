@@ -107,7 +107,7 @@ Data comes from Epoch AI's public ["Data on AI models"](https://epoch.ai/data/ai
 
 ## Author
 
-Built by Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn).
+Built by Dito Rifki Irawan, online as Caseinn (GitHub: https://github.com/Caseinn, Instagram: https://instagram.com/ditorifkii, LinkedIn: https://linkedin.com/in/ditorifki).
 
 ## License
 

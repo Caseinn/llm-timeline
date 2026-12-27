@@ -10,7 +10,9 @@ import {
 	siteAuthorUrl,
 	siteDescription,
 	siteHandle,
+	siteInstagramUrl,
 	siteLanguage,
+	siteLinkedinUrl,
 	siteName,
 	siteTitle,
 } from './site';
@@ -48,7 +50,7 @@ function createAuthorJsonLd(): Record<string, unknown> {
 		name: siteAuthor,
 		alternateName: siteHandle,
 		url: siteAuthorUrl,
-		sameAs: [siteAuthorUrl, siteAuthorSite],
+		sameAs: [siteAuthorUrl, siteAuthorSite, siteInstagramUrl, siteLinkedinUrl],
 	};
 }
 

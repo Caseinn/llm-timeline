@@ -35,6 +35,26 @@ export const siteHandle = 'Caseinn';
 export const siteAuthorUrl = 'https://github.com/Caseinn';
 
 /**
+ * Instagram profile URL for the author.
+ */
+export const siteInstagramUrl = 'https://instagram.com/ditorifkii';
+
+/**
+ * Instagram handle for the author.
+ */
+export const siteInstagramHandle = 'ditorifkii';
+
+/**
+ * LinkedIn profile URL for the author.
+ */
+export const siteLinkedinUrl = 'https://linkedin.com/in/ditorifki';
+
+/**
+ * LinkedIn handle for the author.
+ */
+export const siteLinkedinHandle = 'ditorifki';
+
+/**
  * Personal site URL for the author.
  */
 export const siteAuthorSite = 'https://ditorifki.my.id';
