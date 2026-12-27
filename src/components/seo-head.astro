@@ -3,11 +3,11 @@ import type { SeoData } from '@/types/seo';
 import { siteAuthorSite } from '@/lib/site';
 import { THEME_COLORS } from '@/lib/theme';
 
-interface SeoHeadProps {
+interface Props {
 	seo: SeoData;
 }
 
-const { seo }: SeoHeadProps = Astro.props;
+const { seo } = Astro.props;
 const robots =
 	seo.robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 const googlebot = seo.robots ?? 'index, follow, max-image-preview:large';
