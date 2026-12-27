@@ -29,6 +29,21 @@ export function isTheme(value: string | null): value is Theme {
 }
 
 /**
+ * Builds the head script that applies the saved theme before first paint.
+ *
+ * @returns Inline JavaScript source for the theme bootstrap.
+ */
+export function buildThemeBootstrapScript(): string {
+	return `try {
+	if (localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)}) === 'dark') {
+		document.documentElement.classList.add('dark');
+	}
+} catch (error) {
+	void error;
+}`;
+}
+
+/**
  * Returns the opposite theme.
  *
  * @param theme - Current theme.
