@@ -3,6 +3,7 @@
 	"type": "module",
 	"version": "0.0.1",
 	"description": "LLM-only timeline of language and multimodal models released since 2018, sourced from Epoch AI.",
+	"license": "MIT",
 	"engines": {
 		"node": ">=22.23.4"
 	},
