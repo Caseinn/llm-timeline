@@ -1,7 +1,14 @@
+import type { SiteId } from '@/types/navigation';
+
 /**
  * Site-wide branding, author, and metadata defaults.
  */
 export const siteName = 'LLM Timeline';
+
+/**
+ * Identifier for this site in the shared sites menu.
+ */
+export const siteId: SiteId = 'llm-timeline';
 
 /**
  * Default meta description used across the site.

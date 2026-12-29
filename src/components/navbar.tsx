@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import { List, X } from '@phosphor-icons/react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { SiteMenu } from '@/components/site-menu';
 import { SocialLinks } from '@/components/social-links';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { pageContainer } from '@/lib/layout';
 import { primaryNav } from '@/lib/navigation';
-import { siteName } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import type { NavItem } from '@/types/navigation';
 
@@ -78,21 +78,7 @@ export function Navbar({ currentPath }: NavbarProps): ReactNode {
 	return (
 		<header className="border-border bg-background sticky top-0 z-50 w-full border-b">
 			<div className={cn(pageContainer, 'flex min-h-[52px] items-center gap-4')}>
-				<a
-					href="/"
-					onClick={closeMenu}
-					className="text-foreground inline-flex h-11 shrink-0 items-center gap-2 rounded-sm text-sm font-medium tracking-tight outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--ring)] md:h-8"
-				>
-					<img src="/favicon.svg" alt="" width={28} height={28} className="size-7 dark:hidden" />
-					<img
-						src="/favicon-white.svg"
-						alt=""
-						width={28}
-						height={28}
-						className="hidden size-7 dark:block"
-					/>
-					<span className="text-foreground font-mono text-[13px] tracking-tight">{siteName}</span>
-				</a>
+				<SiteMenu />
 
 				<div className="ml-auto flex items-center gap-2 md:gap-4">
 					<nav aria-label="Primary" className="hidden items-center gap-x-3.5 md:flex">
