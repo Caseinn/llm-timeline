@@ -3,7 +3,7 @@ import { SocialLinks } from '@/components/social-links';
 import { pageContainer } from '@/lib/layout';
 import { formatCount } from '@/lib/model-format';
 import { primaryNav } from '@/lib/navigation';
-import { sourceAttribution, sourceDataUrl } from '@/lib/site';
+import { siteAuthor, siteDomain, sourceAttribution, sourceDataUrl } from '@/lib/site';
 import type { ModelDatasetMeta } from '@/types/epoch-model';
 
 interface FooterGroupProps {
@@ -52,6 +52,7 @@ export function Footer({ meta }: FooterProps): ReactNode {
 						{sourceAttribution}
 					</a>
 					<span className="text-muted-foreground">CC BY 4.0</span>
+					<span className="text-muted-foreground">{formatCount(meta.count)} models</span>
 				</FooterGroup>
 
 				<FooterGroup label="Social">
@@ -62,8 +63,8 @@ export function Footer({ meta }: FooterProps): ReactNode {
 				</FooterGroup>
 
 				<div className="text-muted-foreground mt-7 flex items-center justify-between font-mono text-xs">
-					<span>{formatCount(meta.count)} models</span>
-					<span>Built with Astro</span>
+					<span>© 2026 {siteAuthor}</span>
+					<span>{siteDomain}</span>
 				</div>
 			</div>
 		</footer>
