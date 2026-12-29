@@ -9,7 +9,7 @@ export const siteMenuItems: SiteMenuItem[] = [
 		label: 'Home',
 		href: 'https://ditorifki.my.id',
 		description: 'Projects, writing, and links.',
-		favicon: 'https://ditorifki.my.id/favicon.svg',
+		favicon: 'https://www.ditorifki.my.id/favicon.svg',
 	},
 	{
 		id: 'blog',
