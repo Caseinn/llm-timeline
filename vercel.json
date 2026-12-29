@@ -6,7 +6,7 @@
 			"headers": [
 				{
 					"key": "Content-Security-Policy",
-					"value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
+					"value": "default-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://ditorifki.my.id https://blog.ditorifki.my.id https://cv.ditorifki.my.id https://burn.ditorifki.my.id; font-src 'self'; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests"
 				},
 				{
 					"key": "Strict-Transport-Security",
