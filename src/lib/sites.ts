@@ -46,7 +46,7 @@ export const siteMenuItems: SiteMenuItem[] = [
 		label: 'Belajar CPNS',
 		href: 'https://www.belajar-cpns.web.id',
 		description: 'CPNS SKD practice and tryouts.',
-		favicon: 'https://www.belajar-cpns.web.id/icon.svg',
+		favicon: '/logos/belajar-cpns.svg',
 		external: true,
 	},
 ];
