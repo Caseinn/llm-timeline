@@ -41,4 +41,12 @@ export const siteMenuItems: SiteMenuItem[] = [
 		description: 'Language models since 2018.',
 		favicon: 'https://llm-timeline.ditorifki.my.id/favicon.svg',
 	},
+	{
+		id: 'belajar-cpns',
+		label: 'Belajar CPNS',
+		href: 'https://www.belajar-cpns.web.id',
+		description: 'CPNS SKD practice and tryouts.',
+		favicon: 'https://www.belajar-cpns.web.id/icon.svg',
+		external: true,
+	},
 ];

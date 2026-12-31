@@ -10,7 +10,7 @@ export interface NavItem {
 /**
  * Identifiers for sites listed in the brand dropdown menu.
  */
-export type SiteId = 'portfolio' | 'blog' | 'cv' | 'burn' | 'llm-timeline';
+export type SiteId = 'portfolio' | 'blog' | 'cv' | 'burn' | 'llm-timeline' | 'belajar-cpns';
 
 /**
  * An external site listed in the brand dropdown menu.
